@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aazhi Fish Market - Admin</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f6f8;color:#173044}
+header{background:#063b50;color:white;padding:22px}
+header h2{margin:0}
+main{max-width:850px;margin:22px auto;padding:15px}
+.card{background:white;padding:18px;border-radius:14px;margin-bottom:16px;box-shadow:0 2px 12px #00000010}
+h3{margin-top:0;color:#07536a}
+input,button{width:100%;padding:12px;margin:7px 0;border-radius:8px;border:1px solid #ccd8df;font-size:16px}
+button{background:#087e91;color:white;border:0;font-weight:bold}
+.product{border-top:1px solid #ddd;padding:12px 0}
+.product img{width:75px;height:65px;object-fit:cover;border-radius:8px}
+.row{display:flex;align-items:center;gap:12px}
+.small{width:auto;padding:9px 13px}
+.delete{background:#c0392b}
+</style>
+</head>
+<body>
+<header>
+<h2>🌊 Aazhi Fish Market</h2>
+<p>Admin Dashboard</p>
+</header>
+<main>
+<div class="card">
+<h3>🐟 Add New Fish</h3>
+<input id="name" placeholder="Fish Name">
+<input id="price" type="number" placeholder="Price per KG (₹)">
+<input id="photo" type="file" accept="image/*">
+<button onclick="addFish()">Add Fish</button>
+</div>
+<div class="card">
+<h3>📦 Manage Fish & Prices</h3>
+<div id="products">No fish added yet.</div>
+</div>
+<div class="card">
+<h3>📋 Customer Orders</h3>
+<p>Order History connection will be added in the next stage.</p>
+</div>
+</main>
+<script>
+let fish=JSON.parse(localStorage.getItem("aazhiFish")||"[]");
+function save(){
+ localStorage.setItem("aazhiFish",JSON.stringify(fish));
+ render();
+}
+function addFish(){
+ let n=document.getElementById("name").value.trim();
+ let p=Number(document.getElementById("price").value);
+ let f=document.getElementById("photo").files[0];
+ if(!n||!p){alert("Enter fish name and price");return;}
+ let reader=new FileReader();
+ reader.onload=()=>{
+ fish.push({name:n,price:p,image:reader.result,stock:true});
+ save();
+ document.getElementById("name").value="";
+ document.getElementById("price").value="";
+ document.getElementById("photo").value="";
+ };
+ if(f) reader.readAsDataURL(f);
+ else {fish.push({name:n,price:p,image:"",stock:true});save();}
+}
+function render(){
+ let el=document.getElementById("products");
+ el.innerHTML="";
+ if(!fish.length){el.textContent="No fish added yet.";return;}
+ fish.forEach((x,i)=>{
+ let d=document.createElement("div");
+ d.className="product";
+ let info=document.createElement("span");
+ info.textContent=x.name+" — ₹"+x.price+"/KG — "+(x.stock?"Available":"Sold Out");
+ let toggle=document.createElement("button");
+ toggle.className="small";
+ toggle.textContent=x.stock?"Turn Stock OFF":"Turn Stock ON";
+ toggle.onclick=()=>{fish[i].stock=!fish[i].stock;save();};
+ let price=document.createElement("input");
+ price.type="number";price.value=x.price;
+ let update=document.createElement("button");
+ update.className="small";update.textContent="Update Price";
+ update.onclick=()=>{if(Number(price.value)>0){fish[i].price=Number(price.value);save();}};
+ let del=document.createElement("button");
+ del.className="small delete";
+ del.textContent="Delete Fish";
+ del.onclick=()=>{if(confirm("Delete this fish?")){fish.splice(i,1);save();}};
+ d.append(info,price,update,toggle,del);
+ el.appendChild(d);
+ });
+}
+render();
+</script>
+</body>
+</html>
