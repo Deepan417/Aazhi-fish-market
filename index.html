@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ta">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AAZHI FISH MARKET</title>
+<style>
+:root{--navy:#063b46;--teal:#087f8c;--sea:#e9f8f7;--gold:#f4b942}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Tamil",sans-serif;background:#f5fbfa;color:#15363b}
+header{background:linear-gradient(120deg,#052f3a,#087f8c);color:white;padding:22px 18px 30px}
+.wrap{max-width:1000px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:900;font-size:24px;letter-spacing:1px}.tag{font-size:13px;opacity:.9}
+.lang{border:1px solid #ffffff88;background:#ffffff18;color:white;border-radius:20px;padding:8px 12px}
+.hero{padding:32px 0 12px}.hero h1{font-size:clamp(28px,6vw,46px);margin:0 0 8px}.hero p{margin:0;line-height:1.6;max-width:600px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.pill{background:#ffffff20;border:1px solid #ffffff40;border-radius:20px;padding:7px 12px;font-size:13px}
+main{max-width:1000px;margin:auto;padding:22px 16px}.notice{background:#fff4d9;border:1px solid #f3d58a;border-radius:12px;padding:12px 14px;font-size:13px;margin-bottom:20px}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:22px 0 14px}.sectionhead h2{margin:0;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}
+.card{background:white;border:1px solid #dceceb;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px #063b460d}
+.pic{height:105px;display:grid;place-items:center;background:linear-gradient(145deg,#d9f3f0,#f4fbfa);font-size:48px}
+.info{padding:12px}.info h3{margin:0 0 4px;font-size:17px}.muted{font-size:12px;color:#668084}.price{font-size:18px;font-weight:800;color:var(--teal);margin:9px 0}
+button{border:0;border-radius:10px;background:var(--teal);color:white;padding:10px 12px;font-weight:700;cursor:pointer}.add{width:100%}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.panel{background:white;border:1px solid #dceceb;border-radius:14px;padding:16px}.panel h3{margin:0 0 10px;color:var(--navy)}
+select,input{width:100%;padding:11px;border:1px solid #cbdedd;border-radius:9px;margin:5px 0 10px;background:white}
+.cartline{display:flex;justify-content:space-between;border-bottom:1px solid #edf2f1;padding:8px 0;font-size:14px}
+footer{text-align:center;padding:25px;color:#688184;font-size:13px}
+@media(max-width:600px){.row{grid-template-columns:1fr}.brand{font-size:20px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="top"><div><div class="brand">🌊 AAZHI FISH MARKET</div><div class="tag">Fresh Fish • Fair Price • Doorstep Delivery</div></div><button class="lang" onclick="toggleLang()">தமிழ் / English</button></div>
+<div class="hero"><h1 id="heroTitle">புதிய மீன்கள் உங்கள் வீட்டிற்கே!</h1><p id="heroText">கடல் மீன்கள், இறால் மற்றும் நண்டு. தினசரி விலை • எளிய WhatsApp ஆர்டர்.</p>
+<div class="pills"><span class="pill">📍 Kalpakkam</span><span class="pill">📍 Anupuram</span><span class="pill">📍 Mamallapuram</span></div></div>
+</div></header>
+<main>
+<div class="notice">குறிப்பு: இங்கு காட்டப்படும் மீன் விலைகள் மாதிரி விலைகள் மட்டுமே. உண்மையான விலைகளை விற்பனை தொடங்கும் முன் புதுப்பிக்க வேண்டும்.</div>
+<div class="sectionhead"><h2 id="fishTitle">இன்றைய மீன் வகைகள்</h2><span class="muted">விலை / கிலோ</span></div>
+<div class="grid" id="fishGrid"></div>
+<div class="row">
+<section class="panel"><h3 id="deliveryTitle">Delivery விவரம்</h3>
+<label>உங்கள் பகுதி / Area</label><select id="area"><option value="Kalpakkam">Kalpakkam – ₹30</option><option value="Anupuram">Anupuram – ₹40</option><option value="Mamallapuram">Mamallapuram – ₹50</option></select>
+<label>பெயர் / Name</label><input id="customer" placeholder="உங்கள் பெயர்">
+<label>முகவரி / Address</label><input id="address" placeholder="Delivery address">
+<label>குறிப்பு / Notes</label><input id="notes" placeholder="Cleaning preference, etc.">
+</section>
+<section class="panel"><h3 id="cartTitle">உங்கள் Order</h3><div id="cart"><div class="muted">மீன் தேர்வு செய்யவும்.</div></div><div class="cartline"><b>Delivery</b><b id="delivery">₹30</b></div><div class="cartline"><b>Total</b><b id="total">₹30</b></div><button style="width:100%;margin-top:12px" onclick="order()">WhatsApp மூலம் Order செய்ய</button></section>
+</div>
+</main>
+<footer>AAZHI FISH MARKET • Local fish delivery<br>WhatsApp: 7373317587</footer>
+<script>
+const fish=[["வஞ்சிரம்","Seer Fish","900","🐟"],["சங்கரா","Red Snapper","300","🐠"],["பாறை","Reef Cod","350","🐟"],["வாவல்","Pomfret","500","🐡"],["இறால்","Prawns","450","🦐"],["நண்டு","Crab","400","🦀"]];
+let cart={},english=false;
+function render(){document.getElementById('fishGrid').innerHTML=fish.map((f,i)=>`<article class="card"><div class="pic">${f[3]}</div><div class="info"><h3>${english?f[1]:f[0]}</h3><div class="muted">${f[1]}</div><div class="price">₹${f[2]} / kg</div><button class="add" onclick="add(${i})">+ Add / சேர்</button></div></article>`).join('');drawCart()}
+function add(i){cart[i]=(cart[i]||0)+0.5;drawCart()}
+function drawCart(){let entries=Object.entries(cart);let subtotal=entries.reduce((s,[i,q])=>s+Number(fish[i][2])*q,0);let del=[30,40,50][document.getElementById('area').selectedIndex];document.getElementById('cart').innerHTML=entries.length?entries.map(([i,q])=>`<div class="cartline"><span>${english?fish[i][1]:fish[i][0]} – ${q} kg <button onclick="cart[${i}]=Math.max(0,cart[${i}]-0.5);if(!cart[${i}])delete cart[${i}];drawCart()" style="padding:3px 8px">−</button> <button onclick="add(${i})" style="padding:3px 8px">+</button></span><b>₹${Number(fish[i][2])*q}</b></div>`).join(''):'<div class="muted">மீன் தேர்வு செய்யவும்.</div>';document.getElementById('delivery').textContent='₹'+del;document.getElementById('total').textContent='₹'+(subtotal+del)}
+document.getElementById('area').addEventListener('change',drawCart);
+function order(){if(!Object.keys(cart).length){alert('முதலில் மீன் தேர்வு செய்யவும்');return}let name=document.getElementById('customer').value,addr=document.getElementById('address').value;if(!name||!addr){alert('பெயர் மற்றும் முகவரியை நிரப்பவும்');return}let items=Object.entries(cart).map(([i,q])=>`${fish[i][0]} ${q}kg`).join(', ');let msg=`AAZHI FISH MARKET Order%0AName: ${encodeURIComponent(name)}%0AArea: ${document.getElementById('area').value}%0AAddress: ${encodeURIComponent(addr)}%0AItems: ${encodeURIComponent(items)}%0ANotes: ${encodeURIComponent(document.getElementById('notes').value)}%0ATotal: ${document.getElementById('total').textContent}`;location.href='https://wa.me/917373317587?text='+msg}
+function toggleLang(){english=!english;document.getElementById('heroTitle').textContent=english?'Fresh Fish Delivered to Your Door!':'புதிய மீன்கள் உங்கள் வீட்டிற்கே!';document.getElementById('heroText').textContent=english?'Sea fish, prawns and crab. Daily prices • Easy WhatsApp orders.':'கடல் மீன்கள், இறால் மற்றும் நண்டு. தினசரி விலை • எளிய WhatsApp ஆர்டர்.';document.getElementById('fishTitle').textContent=english?"Today's Fish":"இன்றைய மீன் வகைகள்";document.getElementById('deliveryTitle').textContent=english?'Delivery Details':'Delivery விவரம்';document.getElementById('cartTitle').textContent=english?'Your Order':'உங்கள் Order';render()}
+render();
+</script>
+</body></html>
